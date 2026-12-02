@@ -57,3 +57,27 @@ window.onload = function(e) {
 var cookie = readCookie("style");
 var title = cookie ? cookie : getPreferredStyleSheet();
 setActiveStyleSheet(title);
+
+document.addEventListener('DOMContentLoaded', function() {
+    const checkbox = document.getElementById('toggle-flags');
+    const storageKey = 'forum_hide_flags';
+
+    // Проверяем сохраненную настройку при загрузке страницы
+    if (localStorage.getItem(storageKey) === 'true') {
+        document.documentElement.classList.add('hide-flags');
+        if (checkbox) checkbox.checked = true;
+    }
+
+    // Сохраняем состояние при клике на галочку
+    if (checkbox) {
+        checkbox.addEventListener('change', function() {
+            if (this.checked) {
+                document.documentElement.classList.add('hide-flags');
+                localStorage.setItem(storageKey, 'true');
+            } else {
+                document.documentElement.classList.remove('hide-flags');
+                localStorage.setItem(storageKey, 'false');
+            }
+        });
+    }
+});
